@@ -84,9 +84,8 @@ Returns `{ form, formStore }` — identical shape to `useEventForm`.
 - `apps/storybook/decorators/TrackerFormWrapper.tsx` — minimal decorator wiring, same shape as
   above.
 - `apps/storybook/components/ProgrammeRegistrationForm.tsx` — a fuller, sectioned example.
-- `apps/playground/src/components/programs/forms/ProgramRegistrationForm.tsx` and
-  `TrackerProgramShell.tsx` — a full production-style screen, including the handoff from
-  registration to first-stage event entry.
+- The [program-rules-playground](https://github.com/nnkogift/program-rules-playground) repo
+  (separate from this one) — a full app consuming the published packages.
 
 For the complete architecture (why registration is separate from event evaluation, the
 `EnrollmentContext` shape, etc.), read `docs/use-tracker-form.md`.

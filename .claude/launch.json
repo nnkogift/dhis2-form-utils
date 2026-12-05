@@ -2,12 +2,6 @@
     "version": "0.0.1",
     "configurations": [
         {
-            "name": "playground",
-            "runtimeExecutable": "pnpm",
-            "runtimeArgs": ["--filter", "./apps/playground", "dev"],
-            "port": 3000
-        },
-        {
             "name": "storybook",
             "runtimeExecutable": "pnpm",
             "runtimeArgs": ["--filter", "@nnkogift/dhis2-form-utils-storybook", "dev"],
