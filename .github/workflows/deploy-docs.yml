@@ -26,7 +26,7 @@ jobs:
                   cache: pnpm
             - run: pnpm install --frozen-lockfile
             - run: pnpm build:packages
-            - run: pnpm --filter docs build
+            - run: pnpm --filter @nnkogift/dhis2-form-utils-docs build
             - name: Merge Storybook into the docs build output
               run: cp -R apps/storybook/storybook-static apps/docs/build/storybook
             - uses: actions/upload-pages-artifact@v3

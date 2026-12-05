@@ -302,8 +302,8 @@ pnpm build:packages
 pnpm test
 
 # Storybook (component docs + browser tests)
-pnpm --filter storybook dev
-pnpm --filter storybook test
+pnpm --filter @nnkogift/dhis2-form-utils-storybook dev
+pnpm --filter @nnkogift/dhis2-form-utils-storybook test
 
 # Lint
 pnpm lint

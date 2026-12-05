@@ -9,7 +9,7 @@ GitHub Pages alongside the built Storybook — see `.github/workflows/deploy-doc
 pnpm docs
 ```
 
-Starts a local dev server with live reload. Equivalent to `pnpm --filter docs start`.
+Starts a local dev server with live reload. Equivalent to `pnpm --filter @nnkogift/dhis2-form-utils-docs start`.
 
 ## Build
 
@@ -17,7 +17,7 @@ Starts a local dev server with live reload. Equivalent to `pnpm --filter docs st
 pnpm build:docs
 ```
 
-Generates static content into `build/`. Equivalent to `pnpm --filter docs build`.
+Generates static content into `build/`. Equivalent to `pnpm --filter @nnkogift/dhis2-form-utils-docs build`.
 
 ## Content structure
 
