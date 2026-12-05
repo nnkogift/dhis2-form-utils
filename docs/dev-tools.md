@@ -85,14 +85,14 @@ class FormStore {
 }
 ```
 
-Attaching at the store level rather than threading a prop through hook options means devtools works with any hook built on `FormStore` — `useEventForm`, `useTrackerForm`, and any future hook — with zero changes to those hooks' public APIs. Neither hook needs to know devtools exists. When no listeners are attached, `maybeEmitTrace` still caches the latest entry but does not notify — so devtools attached after the initial mount evaluation (the common playground case) receives the on-load firings via replay on `subscribeTrace`.
+Attaching at the store level rather than threading a prop through hook options means devtools works with any hook built on `FormStore` — `useEventForm`, `useTrackerForm`, and any future hook — with zero changes to those hooks' public APIs. Neither hook needs to know devtools exists. When no listeners are attached, `maybeEmitTrace` still caches the latest entry but does not notify — so devtools attached after the initial mount evaluation (the common case) receives the on-load firings via replay on `subscribeTrace`.
 
 ---
 
 ## 4. Devtools package
 
 ```
-apps/playground
+host app (dev only)
       │
       ▼
 @nnkogift/dhis2-form-utils-devtools   ◄── NEW, optional, dev-only

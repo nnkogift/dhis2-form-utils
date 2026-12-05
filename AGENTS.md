@@ -16,16 +16,9 @@ npm secrets are documented in `docs/releasing.md`.
   test surface. Run with `pnpm storybook`; run its browser tests with `pnpm test:storybook`. Network
   is mocked with MSW (`apps/storybook/.storybook/msw-handlers.ts` + `fixtures/*.json`) — no live DHIS2
   server is needed for stories or tests.
-- **Playground** (`apps/playground`, port `3000`): a DHIS2 App Platform sandbox run with
-  `pnpm playground`. It compiles standalone but proxies to a live DHIS2 instance
-  (`https://dhis.rufaa.co.tz` — the standard DHIS2 Sierra Leone demo db) and renders a DHIS2 login
-  screen. `d2-app-scripts start` also spins up a proxy on port `8080` that forwards to that instance.
-  To log in on the `:3000` screen, set the **Server** field to `http://localhost:8080` (the local
-  proxy, which avoids CORS), then use DHIS2 credentials. In cloud runs the credentials come from the
-  `DHIS2_PLAYGROUND_USERNAME` / `DHIS2_PLAYGROUND_PASSWORD` secrets; if those are unset the app still
-  builds and serves the login page, so the playground is optional for developing the library. Once
-  logged in, pick a program (e.g. "Antenatal care visit") to open its form and watch its program
-  rules evaluate live, with a Rules/Trace/Graph panel.
+
+The playground app lives in a separate repo
+(<https://github.com/nnkogift/program-rules-playground>) and consumes the published packages.
 
 ### Node / package manager
 
@@ -34,8 +27,7 @@ npm secrets are documented in `docs/releasing.md`.
   pins no Node version (no `engines`/`.nvmrc`), and everything (install, build, lint, typecheck,
   unit + Storybook tests) works on the injected Node 22.x. Don't fight the PATH unless you hit a
   version-specific failure.
-- Use `pnpm` (version from the root `packageManager` field). Note `apps/playground/package.json`
-  pins a different pnpm (`10.13.1`) than the root — harmless; use the root pnpm.
+- Use `pnpm` (version from the root `packageManager` field).
 
 ### Non-obvious gotchas
 

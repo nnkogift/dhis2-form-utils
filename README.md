@@ -293,12 +293,10 @@ others building on DHIS2.
 
 ```bash
 # Clone and install
-git clone https://github.com/your-org/dhis2-form-utils.git
+git clone https://github.com/nnkogift/dhis2-form-utils.git
 cd dhis2-form-utils
 pnpm install
-
-# Start the playground
-pnpm --filter playground dev
+pnpm build:packages
 
 # Run all unit tests
 pnpm test
@@ -310,6 +308,9 @@ pnpm --filter storybook test
 # Lint
 pnpm lint
 ```
+
+To try the library in a full DHIS2 app, see
+[program-rules-playground](https://github.com/nnkogift/program-rules-playground).
 
 Branch naming follows `feature/`, `fix/`, `chore/`, `refactor/`. Commits follow the Conventional
 Commits format (`feat:`, `fix:`, `docs:`, `chore:`).
