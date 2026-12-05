@@ -31,6 +31,20 @@ pnpm add @nnkogift/dhis2-form-utils-hooks@alpha
 pnpm add @nnkogift/dhis2-form-utils-hooks@beta
 ```
 
+## Release lifecycle
+
+Code moves in one direction: `alpha` → `beta` → `main`.
+
+| Stage   | What lands there                                                               |
+| ------- | ------------------------------------------------------------------------------ |
+| `alpha` | All new work is implemented here first. Feature branches start from `alpha`.   |
+| `beta`  | Tested work promoted from `alpha`. Only fixes and minor changes are made here. |
+| `main`  | Actual (stable) releases, promoted from `beta`.                                |
+
+- New features and breaking changes never go straight into `beta` or `main`.
+- A fix found during beta testing branches from `beta` and targets `beta`.
+- After fixing something on `beta` or `main`, merge it back down into `alpha` so the next promotion keeps it. Keep `alpha`'s own `.changeset/pre.json` when resolving that merge.
+
 ## Release channels
 
 | Git branch | Changesets mode                  | npm dist-tag | Version shape   |
@@ -50,12 +64,21 @@ git add .changeset/pre.json && git commit -m "chore: enter alpha prerelease mode
 git push -u origin alpha
 ```
 
-Same for `beta` with `pre enter beta`. When promoting to stable, open a PR into `main` and run `pnpm changeset pre exit` on that branch first.
+Same for `beta` with `pre enter beta`.
+
+### Promoting between channels
+
+Promote through a pull request from a short-lived branch, and fix the prerelease mode on that branch before merging:
+
+- `alpha` → `beta`: `pnpm changeset pre exit`, then `pnpm changeset pre enter beta`. Also add a changeset (`pnpm changeset`): switching the tag alone produces no new version, because the alpha changesets are already recorded as applied.
+- `beta` → `main`: `pnpm changeset pre exit`.
+
+The Release workflow currently triggers only on `alpha`. Add `beta` or `main` back to `.github/workflows/release.yml` when promoting to that channel for the first time.
 
 ## Developer workflow
 
-1. On a feature branch: `pnpm changeset` — pick bump type (major/minor/patch) and write a short summary.
-2. Merge to `alpha`, `beta`, or `main`.
+1. On a feature branch cut from `alpha` (or from `beta` for a beta fix): `pnpm changeset` — pick bump type (major/minor/patch) and write a short summary.
+2. Open a PR back into the branch you cut from.
 3. The **Release** GitHub Action either opens/updates a **Version Packages** PR or, when that PR is merged (or when versions are already bumped), runs `changeset publish`.
 
 ## What a release produces

@@ -16,6 +16,14 @@ version across the group, managed with [Changesets](https://github.com/changeset
 `@nnkogift/dhis2-form-utils-config` is private (workspace tsconfig/tsup helper only) and isn't
 published.
 
+## Release lifecycle
+
+Code moves from `alpha` to `beta` to `main`:
+
+- **`alpha`**: all new work is implemented here first.
+- **`beta`**: tested work promoted from `alpha`. Only fixes and minor changes are made here.
+- **`main`**: actual (stable) releases, promoted from `beta`.
+
 ## Release channels
 
 | Git branch | npm dist-tag | Version shape   |
@@ -32,9 +40,9 @@ pnpm add @nnkogift/dhis2-form-utils-hooks@beta     # prerelease
 
 ## Contributor workflow
 
-1. On a feature branch, run `pnpm changeset` and pick a bump type (major/minor/patch) with a
+1. On a feature branch cut from `alpha` (or from `beta` for a beta fix), run `pnpm changeset` and pick a bump type (major/minor/patch) with a
    short summary.
-2. Open a PR into `main` (or the relevant prerelease channel branch).
+2. Open a PR back into the branch you cut from.
 3. Once merged, the **Release** GitHub Action either opens/updates a "Version Packages" PR, or —
    once that PR is merged — runs `changeset publish`.
 

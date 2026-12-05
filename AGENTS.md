@@ -8,6 +8,18 @@ those here).
 Publishable packages live under `@nnkogift/dhis2-form-utils-*`. Release channels, Changesets, and
 npm secrets are documented in `docs/releasing.md`.
 
+## Branches and release channels
+
+Code moves in one direction: `alpha` → `beta` → `main`.
+
+- `alpha`: all new work is implemented here first. Cut feature branches from `alpha` and open PRs
+  against it. GitHub's default branch is `main`, so set the PR base explicitly.
+- `beta`: tested work promoted from `alpha`. Only fixes and minor changes happen here.
+- `main`: actual (stable) releases, promoted from `beta`. Do not develop on it.
+
+Merge fixes made on `beta` or `main` back into `alpha`. The promotion steps are in
+`docs/releasing.md`.
+
 ## Cursor Cloud specific instructions
 
 ### Services

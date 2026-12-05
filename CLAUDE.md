@@ -177,6 +177,7 @@ Plug-and-play `EventForm` / `TrackerForm` components are planned but not yet exp
 - Unit tests are co-located with source. `evaluateAndMap` in the rules package is a pure function and can be tested with fixture rule sets — no DOM or network needed.
 - CI uses Node 24. On Node 26, two `utils/devtools` test files fail to load (`localStorage` is undefined); run `NODE_OPTIONS=--no-experimental-webstorage pnpm test:unit`.
 - CI pipeline (`.github/workflows/ci.yml`): `build` runs first and uploads `dist/` artifacts; `lint`, `type-check`, `unit-test`, and `storybook-test` all depend on `build` and run in parallel, downloading those artifacts. `package-check` (publint + size-limit) and `fallow-badge` also depend on `build`. A non-blocking `fallow` dead-code check (`continue-on-error`) runs after `lint`. There is no e2e job.
+- Release channels: `alpha` → `beta` → `main`. New work is implemented on `alpha` (cut branches from it and target PRs at it, not at the default `main`); `beta` takes only fixes and minor changes after alpha testing; `main` is for stable releases. Merge `beta`/`main` fixes back into `alpha`.
 - The publishable packages share one fixed version via Changesets. The Release workflow currently runs only on `alpha`. See `docs/releasing.md`.
 - A Claude Code hook (`.claude/hooks/fallow-gate.sh`) runs `fallow audit` before `git commit` / `git push` and blocks on a `fail` verdict.
 - Branch naming: `feature/`, `fix/`, `chore/`, `refactor/`. Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).

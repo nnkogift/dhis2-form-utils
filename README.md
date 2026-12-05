@@ -312,6 +312,10 @@ pnpm lint
 To try the library in a full DHIS2 app, see
 [program-rules-playground](https://github.com/nnkogift/program-rules-playground).
 
+Development happens on `alpha`: branch from it and open pull requests against it. Tested work is
+promoted to `beta` (fixes and minor changes only), then to `main` for stable releases. See
+[releasing](/docs/releasing.md).
+
 Branch naming follows `feature/`, `fix/`, `chore/`, `refactor/`. Commits follow the Conventional
 Commits format (`feat:`, `fix:`, `docs:`, `chore:`).
 
