@@ -78,7 +78,11 @@ try {
             );
         }
 
-        console.log(`Publishing ${name}@${version} → GitHub Packages…`);
+        // npm refuses to publish a prerelease without an explicit dist-tag. Use the
+        // prerelease id (`0.1.0-alpha.1` → `alpha`) to match the npmjs channels.
+        const distTag = /^[^-+]+-([a-z]+)/i.exec(pkgJson.version)?.[1] ?? 'latest';
+
+        console.log(`Publishing ${name}@${version} → GitHub Packages (${distTag})…`);
         try {
             execFileSync(
                 'npm',
@@ -86,6 +90,8 @@ try {
                     'publish',
                     '--access',
                     'public',
+                    '--tag',
+                    distTag,
                     '--registry',
                     'https://npm.pkg.github.com',
                     '--userconfig',
