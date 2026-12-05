@@ -9,13 +9,14 @@ const FULL_TYPECHECK_PATTERNS = [
 ];
 
 const WORKSPACE_PREFIXES = [
-    ['packages/rules/', '@nnkogift/dhis2-form-utils-rules'],
+    ['utils/rules/', '@nnkogift/dhis2-form-utils-rules'],
+    ['utils/hooks/', '@nnkogift/dhis2-form-utils-hooks'],
+    ['utils/devtools/', '@nnkogift/dhis2-form-utils-devtools'],
     ['packages/metadata/', '@nnkogift/dhis2-form-utils-metadata'],
-    ['packages/hooks/', '@nnkogift/dhis2-form-utils-hooks'],
-    ['packages/dhis2-ui/', '@nnkogift/dhis2-form-utils-dhis2-ui'],
-    ['packages/mantine/', '@nnkogift/dhis2-form-utils-mantine'],
-    ['packages/mui/', '@nnkogift/dhis2-form-utils-mui'],
-    ['apps/playground/', 'playground'],
+    ['components/dhis2-ui/', '@nnkogift/dhis2-form-utils-dhis2-ui'],
+    ['components/mantine/', '@nnkogift/dhis2-form-utils-mantine'],
+    ['components/mui/', '@nnkogift/dhis2-form-utils-mui'],
+    ['apps/docs/', 'docs'],
 ];
 
 function getStagedFiles() {

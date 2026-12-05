@@ -25,11 +25,12 @@ official DHIS2 rule engine library, rather than reimplementing it from scratch.
 ```
 dhis2-form-utils/
 ├── apps/
-│   ├── playground/              # Vite + React dev sandbox
+│   ├── docs/                    # Docusaurus documentation site
 │   └── storybook/               # Storybook — component docs + browser tests
 ├── utils/
 │   ├── rules/                   # @nnkogift/dhis2-form-utils-rules
-│   └── hooks/                   # @nnkogift/dhis2-form-utils-hooks
+│   ├── hooks/                   # @nnkogift/dhis2-form-utils-hooks
+│   └── devtools/                # @nnkogift/dhis2-form-utils-devtools
 ├── packages/
 │   ├── metadata/                # @nnkogift/dhis2-form-utils-metadata
 │   └── config/                  # Shared tsconfig + ESLint config
@@ -50,7 +51,7 @@ peer dependencies of the hooks and rules packages respectively — they are neve
 ## Dependency Direction
 
 ```
-apps/playground
+apps/storybook
       │
       ▼
 @nnkogift/dhis2-form-utils-dhis2-ui
@@ -699,15 +700,15 @@ Each package builds to `dist/` using `tsup`, outputting both ESM and CJS with ty
 
 Unit tests are co-located beside the source files they cover. The rules package is especially
 well-suited to unit testing — `evaluateAndMap` is a pure function and can be tested against
-fixture rule sets without any DOM or network involvement. End-to-end tests live in
-`apps/playground/e2e/`. CI runs unit tests and e2e in separate jobs.
+fixture rule sets without any DOM or network involvement. Browser tests run against the Storybook
+stories in `apps/storybook`. CI runs unit tests and Storybook tests in separate jobs.
 
 ### CI
 
 GitHub Actions runs:
 
 ```
-lint → type-check → unit-test → build → e2e
+build → lint | type-check | unit-test | storybook-test | package-check
 ```
 
 ---
